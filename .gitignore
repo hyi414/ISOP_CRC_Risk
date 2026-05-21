@@ -1,0 +1,27 @@
+# Restricted participant-level data and local analysis artifacts
+data/
+output_main_analysis/
+*.RData
+*.rda
+*.rds
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.docx
+*.pptx
+*.pdf
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+
+# R/session artifacts
+.RData
+.Rhistory
+.Rproj.user/
+*.Rproj
+
+# macOS/system files
+.DS_Store
