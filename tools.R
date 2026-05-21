@@ -374,7 +374,8 @@ build_spline_panel <- function(model_obj, marker, q_source, title_text, x_label,
     geom_line(aes(y = .data$low), linewidth = 0.5, linetype = "dotdash", colour = "black") +
     geom_line(aes(y = .data$high), linewidth = 0.5, linetype = "dotdash", colour = "black") +
     geom_hline(yintercept = 1, linetype = 3, colour = "black") +
-    scale_y_continuous(trans = "log10", breaks = y_breaks, limits = y_limits) +
+    scale_y_continuous(trans = "log10", breaks = y_breaks) +
+    coord_cartesian(ylim = y_limits) +
     labs(x = x_label, y = "OR (95% CI) for CRC risk", title = title_text) +
     annotate("text", x = Inf, y = Inf, hjust = 1, vjust = 1, label = p_label, family = FIGURE_FONT, size = 3.5) +
     theme_classic(base_family = FIGURE_FONT) +
