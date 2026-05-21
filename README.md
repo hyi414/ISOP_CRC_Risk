@@ -48,61 +48,6 @@ Install missing packages before running:
 install.packages(c("rms", "Hmisc", "survival", "ggplot2", "dplyr", "readr", "patchwork", "tibble"))
 ```
 
-## How To Run
-
-### Option 1: Use a local `data/` folder
-
-Place restricted input files in a local `data/` folder next to `main.R`:
-
-```text
-project_folder/
-  main.R
-  tools.R
-  README.md
-  data/
-    SWMHS 1031.RData
-    lsop in QCs.csv
-    1014.RData
-    ID_batch.csv
-```
-
-Then run:
-
-```bash
-Rscript main.R
-```
-
-### Option 2: Keep data outside the repository
-
-This is preferred for restricted data:
-
-```bash
-ISOP_DATA_DIR=/path/to/restricted_data \
-ISOP_OUTPUT_DIR=/path/to/analysis_outputs \
-Rscript main.R
-```
-
-## Outputs
-
-By default, outputs are written to:
-
-```text
-output_main_analysis/
-```
-
-Generated outputs include:
-
-- `Table1_SWHS_SMHS_marker_associations.csv`
-- `Table2_SWHS_SMHS_time_stratified_marker_associations.csv`
-- `Table3_OxS_index_and_individual_markers_less5_years.csv`
-- `Table1_SCCS_external_validation_marker_associations.csv`, if SCCS files are available
-- `SCCS_external_projection_PCA_index_association.csv`, if SCCS PCA projection is available
-- `Figure1_5F2tIsoP.pdf`
-- `Figure1_5F2tIsoP_preview_600dpi.png`
-- `Figure2_OxS_Index.pdf`
-- `Figure2_OxS_Index_preview_600dpi.png`
-- `PCA_model_SWHS_SMHS_PC1.rds`
-
 ## Analysis Summary
 
 The main SWHS/SMHS analyses use conditional logistic regression with restricted cubic splines for urinary isoprostane markers and stratification by matched set. The multivariable models adjust for age at baseline, education, alcohol use, smoking status, BMI, physical activity, vitamin use, NSAID use, baseline dietary score, total energy intake, and family history of colorectal cancer.
